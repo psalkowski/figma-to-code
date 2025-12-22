@@ -1,0 +1,31 @@
+.showcase-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  width: 394px;
+  height: 132px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 20px;
+}
+
+.title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: #374151;
+}
+
+.sliders-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  width: 394px;
+}

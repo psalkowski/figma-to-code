@@ -1,0 +1,172 @@
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7px 16.5px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.badge__label {
+  font-family: var(--font-family-base);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: #374151;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-0.3px);
+  font-kerning: none;
+  font-feature-settings: 'liga' off, 'clig' off;
+}
+
+.badge__pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  border-radius: 6px;
+}
+
+.badge__pill-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+}
+
+.badge__count {
+  font-family: var(--font-family-base);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 12px;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-0.3px);
+  font-kerning: none;
+  font-feature-settings: 'liga' off, 'clig' off;
+}
+
+.badge__pill--default {
+  background: #f9fafb;
+
+  .badge__count {
+    color: #6b7280;
+  }
+}
+
+.badge__pill--blue {
+  background: #066fd1;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--azure {
+  background: #4299e1;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--indigo {
+  background: #4263eb;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--purple {
+  background: #ae3ec9;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--pink {
+  background: #d6336c;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--red {
+  background: #d63939;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--orange {
+  background: #f76707;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--yellow {
+  background: #f59f00;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--lime {
+  background: #74b816;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--green {
+  background: #2fb344;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--teal {
+  background: #0ca678;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--cyan {
+  background: #17a2b8;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--dark {
+  background: #030712;
+
+  .badge__count {
+    color: #ffffff;
+  }
+}
+
+.badge__pill--light {
+  background: #f9fafb;
+
+  .badge__count {
+    color: #1f2937;
+  }
+}

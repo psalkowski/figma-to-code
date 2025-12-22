@@ -1,0 +1,31 @@
+<div class="slider-container">
+  <div class="track"></div>
+
+  @if (showFill()) {
+    <div
+      class="fill"
+      [style.width.px]="fillWidth()"
+      [style.left.px]="fillLeft()"
+      [style.background-color]="colorHex()">
+    </div>
+  }
+
+  @if (isRangeSlider()) {
+    <div
+      class="handle"
+      [style.left.px]="minHandlePosition()"
+      [style.background-color]="colorHex()">
+    </div>
+    <div
+      class="handle"
+      [style.left.px]="maxHandlePosition()"
+      [style.background-color]="colorHex()">
+    </div>
+  } @else {
+    <div
+      class="handle"
+      [style.left.px]="handlePosition()"
+      [style.background-color]="colorHex()">
+    </div>
+  }
+</div>

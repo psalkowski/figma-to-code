@@ -1,0 +1,194 @@
+@use 'sass:map';
+
+$colors: (
+  'primary': (
+    'base': #066fd1,
+    'hover': #0560b8,
+    'active': #04519e,
+    'light': #e6f0fa,
+    'light-active': #d6e6f5
+  ),
+  'secondary': (
+    'base': #6b7280,
+    'hover': #5c636a,
+    'active': #4d5359,
+    'light': #f3f4f6,
+    'light-active': #e5e7eb
+  ),
+  'success': (
+    'base': #2fb344,
+    'hover': #28a03c,
+    'active': #228c34,
+    'light': #eaf7ec,
+    'light-active': #d4f0d9
+  ),
+  'warning': (
+    'base': #f59f00,
+    'hover': #dc8f00,
+    'active': #c27f00,
+    'light': #fdf5e5,
+    'light-active': #fbeacc
+  ),
+  'danger': (
+    'base': #d63939,
+    'hover': #c13333,
+    'active': #ab2d2d,
+    'light': #faebeb,
+    'light-active': #f5d6d6
+  ),
+  'info': (
+    'base': #4299e1,
+    'hover': #3b8acb,
+    'active': #347ab4,
+    'light': #ecf4fb,
+    'light-active': #d9e9f7
+  ),
+  'dark': (
+    'base': #1f2937,
+    'hover': #1a232f,
+    'active': #151d27,
+    'light': #e5e7eb,
+    'light-active': #d1d5db
+  ),
+  'light': (
+    'base': #ffffff,
+    'hover': #f9fafb,
+    'active': #f3f4f6,
+    'border': #d1d5db,
+    'text': #1f2937
+  )
+);
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-base);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 7px 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  user-select: none;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(6, 111, 209, 0.25);
+  }
+
+  &.btn-default {
+    border-radius: 4px;
+  }
+
+  &.btn-square {
+    border-radius: 0;
+  }
+
+  &.btn-pill {
+    border-radius: 100px;
+  }
+
+  &.btn-disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+@each $name, $color-map in $colors {
+  :host(.btn-#{$name}.btn-solid) {
+    @if $name == 'light' {
+      background-color: map.get($color-map, 'base');
+      border-color: map.get($color-map, 'border');
+      color: map.get($color-map, 'text');
+
+      &:hover:not(.btn-disabled) {
+        background-color: map.get($color-map, 'hover');
+      }
+
+      &:active:not(.btn-disabled) {
+        background-color: map.get($color-map, 'active');
+      }
+    } @else {
+      background-color: map.get($color-map, 'base');
+      border-color: map.get($color-map, 'base');
+      color: #ffffff;
+
+      &:hover:not(.btn-disabled) {
+        background-color: map.get($color-map, 'hover');
+        border-color: map.get($color-map, 'hover');
+      }
+
+      &:active:not(.btn-disabled) {
+        background-color: map.get($color-map, 'active');
+        border-color: map.get($color-map, 'active');
+      }
+    }
+  }
+}
+
+@each $name, $color-map in $colors {
+  :host(.btn-#{$name}.btn-outline) {
+    background-color: transparent;
+
+    @if $name == 'light' {
+      border-color: map.get($color-map, 'border');
+      color: map.get($color-map, 'text');
+
+      &:hover:not(.btn-disabled) {
+        background-color: map.get($color-map, 'base');
+      }
+
+      &:active:not(.btn-disabled) {
+        background-color: map.get($color-map, 'hover');
+      }
+    } @else {
+      border-color: map.get($color-map, 'base');
+      color: map.get($color-map, 'base');
+
+      &:hover:not(.btn-disabled) {
+        background-color: map.get($color-map, 'base');
+        color: #ffffff;
+      }
+
+      &:active:not(.btn-disabled) {
+        background-color: map.get($color-map, 'hover');
+        border-color: map.get($color-map, 'hover');
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+@each $name, $color-map in $colors {
+  :host(.btn-#{$name}.btn-ghost) {
+    background-color: transparent;
+    border-color: transparent;
+
+    @if $name == 'light' {
+      color: map.get($color-map, 'text');
+
+      &:hover:not(.btn-disabled) {
+        background-color: map.get($color-map, 'active');
+      }
+
+      &:active:not(.btn-disabled) {
+        background-color: map.get($color-map, 'border');
+      }
+    } @else {
+      color: map.get($color-map, 'base');
+
+      &:hover:not(.btn-disabled) {
+        background-color: map.get($color-map, 'light');
+      }
+
+      &:active:not(.btn-disabled) {
+        background-color: map.get($color-map, 'light-active');
+      }
+    }
+  }
+}

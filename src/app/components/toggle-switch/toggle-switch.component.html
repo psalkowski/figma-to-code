@@ -1,0 +1,10 @@
+<label class="toggle-container" (click)="toggle()">
+  <span class="toggle-wrapper">
+    <span [ngClass]="trackClass()">
+      <span class="toggle-thumb"></span>
+    </span>
+  </span>
+  @if (label()) {
+    <span class="toggle-label">{{ label() }}</span>
+  }
+</label>

@@ -1,0 +1,20 @@
+<div class="input-group">
+  @if (prependText()) {
+    <div class="addon addon-prepend">
+      <span class="addon-text">{{ prependText() }}</span>
+    </div>
+  }
+  <input
+    type="text"
+    class="input-field"
+    [class.has-prepend]="prependText()"
+    [class.has-append]="appendText()"
+    [class.has-both]="prependText() && appendText()"
+    [placeholder]="placeholder()"
+  />
+  @if (appendText()) {
+    <div class="addon addon-append">
+      <span class="addon-text">{{ appendText() }}</span>
+    </div>
+  }
+</div>

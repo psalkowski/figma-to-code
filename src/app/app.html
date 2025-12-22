@@ -1,0 +1,229 @@
+<main class="design-system">
+  <!-- Typography Section -->
+  <article class="typography-showcase">
+    <!-- Headings Section -->
+    <section class="typography-section">
+      <div class="font-display">
+        <h1 class="font-name font-name--regular">Inter</h1>
+        <div class="font-preview">
+          <div class="alphabet-display">
+            <p class="alphabet uppercase">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+            <p class="alphabet lowercase">abcdefghijklmnopqrstuvwxyz</p>
+            <p class="alphabet numbers">1234567890</p>
+          </div>
+          <span class="aa-display">Aa</span>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="typography-list">
+        @for (heading of headings; track heading.name) {
+          <div class="typography-row">
+            <div class="typography-specs">
+              <span class="spec-name">{{ heading.name }}</span>
+              <div class="spec-details">
+                <p>Font Size: {{ heading.fontSize }}</p>
+                <p>Font Weight: {{ heading.fontWeight }}</p>
+                <p>Line Height: {{ heading.lineHeight }}</p>
+              </div>
+            </div>
+            <p class="typography-sample" [ngClass]="'sample-' + heading.cssClass">{{ heading.sampleText }}</p>
+          </div>
+          <hr class="divider divider--light" />
+        }
+      </div>
+    </section>
+
+    <!-- Body Section -->
+    <section class="typography-section">
+      <h2 class="section-label">For BODY</h2>
+
+      <div class="font-display font-display--body">
+        <div class="font-name-container">
+          <h1 class="font-name font-name--semibold">Inter</h1>
+        </div>
+      </div>
+
+      <div class="font-preview font-preview--semibold">
+        <div class="alphabet-display">
+          <p class="alphabet uppercase">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+          <p class="alphabet lowercase">abcdefghijklmnopqrstuvwxyz</p>
+          <p class="alphabet numbers">1234567890</p>
+        </div>
+        <span class="aa-display aa-display--small">Aa</span>
+      </div>
+
+      <hr class="divider" />
+
+      <h2 class="section-label">Inter (for Body):</h2>
+
+      <div class="typography-list">
+        @for (body of bodyStyles; track body.name) {
+          <div class="typography-row">
+            <div class="typography-specs">
+              <span class="spec-name">{{ body.name }}:</span>
+              <div class="spec-details">
+                <p>Font Size: {{ body.fontSize }}</p>
+                <p>Font Weight: {{ body.fontWeight }}</p>
+                <p>Line Height: {{ body.lineHeight }}</p>
+              </div>
+            </div>
+            <p class="typography-sample" [ngClass]="'sample-' + body.cssClass">{{ body.sampleText }}</p>
+          </div>
+        }
+      </div>
+    </section>
+  </article>
+
+  <!-- Typography Examples Section -->
+  <article class="typography-examples">
+    <!-- Text Layouts -->
+    <section class="text-layout">
+      <div class="text-block text-block--full">
+        <h3 class="text-block__title">1/1 Text</h3>
+        <p class="text-block__content">I'm not a witch. Now, look here, my good man. Oh! Come and see the violence inherent in the system! Help, help, I'm being repressed! Well, I didn't vote for you. You can't expect to wield supreme power just 'cause some watery tart threw a sword at you! Bring her forward! He hasn't got shit all over him. He hasn't got shit all over him. We shall say 'Ni' again to you, if you do not appease us.</p>
+        <p class="text-block__content">Well, we did do the nose. Why? Now, look here, my good man. Be quiet! Well, what do you want?</p>
+      </div>
+
+      <div class="text-columns text-columns--half">
+        <div class="text-block">
+          <h3 class="text-block__title text-block__title--h2">1/2 Text</h3>
+          <p class="text-block__content">What do you mean? We shall say 'Ni' again to you, if you do not appease us. I have to push the pram a lot. No, no, no! Yes, yes. A bit. But she's got a wart. What a strange person.</p>
+        </div>
+        <div class="text-block">
+          <h3 class="text-block__title text-block__title--h2">1/2 Text</h3>
+          <p class="text-block__content">And this isn't my nose. This is a false one. We found them. Listen. Strange women lying in ponds distributing swords is no basis for a system of government. Supreme executive power derives from a mandate from the masses, not from some farcical aquatic ceremony.</p>
+        </div>
+      </div>
+
+      <div class="text-columns text-columns--third">
+        <div class="text-block">
+          <h3 class="text-block__title text-block__title--h3">1/3 Text</h3>
+          <p class="text-block__content">Knights of Ni, we are but simple travelers who seek the enchanter who lives beyond these woods. Why? Well, what do you want? …Are you suggesting that coconuts migrate?</p>
+        </div>
+        <div class="text-block text-block--two-thirds">
+          <h3 class="text-block__title text-block__title--h3">2/3 Text</h3>
+          <p class="text-block__content">Well, I got better. Knights of Ni, we are but simple travelers who seek the enchanter who lives beyond these woods. Found them? In Mercia?! The coconut's tropical! A newt? …Are you suggesting that coconuts migrate?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lists -->
+    <section class="lists-section">
+      <div class="list-columns">
+        <div class="list-block">
+          <h3 class="list-block__title">Unordered list</h3>
+          <ul class="list list--unordered">
+            @for (item of listItems; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+        <div class="list-block">
+          <h3 class="list-block__title">Ordered list</h3>
+          <ol class="list list--ordered">
+            @for (item of listItems; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ol>
+        </div>
+        <div class="list-block">
+          <h3 class="list-block__title">Unstyled list</h3>
+          <ul class="list list--unstyled">
+            @for (item of listItems; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blockquote -->
+    <section class="blockquote-section">
+      <h3 class="section-heading">Blockquote</h3>
+      <blockquote class="blockquote">
+        <p>I don't want to talk to you no more, you empty-headed animal food trough water! I fart in your general direction! Your mother was a hamster and your father smelt of elderberries! Now leave before I am forced to taunt you a second time! The nose?</p>
+        <footer>— Julius Cesar</footer>
+      </blockquote>
+    </section>
+
+    <!-- Text Elements, Colors, and Addresses -->
+    <section class="text-features">
+      <div class="feature-columns">
+        <div class="feature-block">
+          <h3 class="feature-block__title">Text elements</h3>
+          <p class="feature-item">You can use the mark tag to <mark>highlight</mark> text.</p>
+          <p class="feature-item feature-item--deleted">This line of text is meant to be treated as deleted</p>
+          <p class="feature-item feature-item--underline">This line of text will render as underlined.</p>
+          <p class="feature-item feature-item--small">This line of text is meant to be treated as fine print.</p>
+          <p class="feature-item">The following snippet of text is <strong>rendered as bold text.</strong></p>
+          <p class="feature-item">The following snippet of text is <em>rendered as italicized text.</em></p>
+          <p class="feature-item">The following snippet of text show useful keyboard shortcut: <kbd>⌘</kbd> + <kbd>C</kbd> or <kbd>ctrl</kbd> + <kbd>C</kbd>.</p>
+        </div>
+
+        <div class="feature-block">
+          <h3 class="feature-block__title">Text color</h3>
+          @for (example of textColorExamples; track example.cssClass) {
+            <p class="feature-item" [ngClass]="example.cssClass">{{ example.text }}</p>
+          }
+        </div>
+
+        <div class="feature-block">
+          <h3 class="feature-block__title">Addresses</h3>
+          <address class="address">
+            <strong>Twitter, Inc.</strong>
+            <span>1355 Market Street, Suite 900</span>
+            <span>San Francisco, CA 94103</span>
+            <span>P: (123) 456 7890</span>
+          </address>
+          <address class="address address--contact">
+            <span>Full name</span>
+            <a href="mailto:first.last@example.com" class="link">first.last&#64;example.com</a>
+          </address>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <!-- Color Palette Section -->
+  <article class="color-palette">
+    <section class="color-section">
+      <h2 class="section-title">Base Color</h2>
+      <div class="color-grid">
+        @for (color of baseColors; track color.name) {
+          <div class="color-card" [style.background-color]="color.hex">
+            <span class="color-name" [class.light-text]="color.lightText">{{ color.name }}</span>
+            <span class="color-hex" [class.light-text]="color.lightText">{{ color.hex }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="color-section">
+      <h2 class="section-title">Light Color</h2>
+      <div class="color-grid">
+        @for (color of lightColors; track color.name) {
+          <div class="color-card" [style.background-color]="color.hex">
+            <span class="color-name">{{ color.name }}</span>
+            <span class="color-hex">{{ color.hex }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="color-section">
+      <h2 class="section-title">Container</h2>
+      <div class="color-grid">
+        @for (color of grayScale; track color.name) {
+          <div class="color-card" [style.background-color]="color.hex">
+            <span class="color-name" [class.light-text]="color.lightText">{{ color.name }}</span>
+            <span class="color-hex" [class.light-text]="color.lightText">{{ color.hex }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  </article>
+</main>
+
+<router-outlet />

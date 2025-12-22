@@ -1,0 +1,13 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "launchOptions": {
+      "channel": "chrome",
+      "headless": false,
+      "args": [
+        "--disable-font-subpixel-positioning",
+        "--force-device-scale-factor=1"
+      ]
+    }
+  }
+}

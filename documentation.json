@@ -1,0 +1,1925 @@
+{
+    "pipes": [],
+    "interfaces": [
+        {
+            "name": "ColorItem",
+            "id": "interface-ColorItem-76add27dc06b9312ce9cced8bc71824b64f1d14d05fddcee0abaa6599052490bdba9760008dccc49710c57f413ce05cd55f554e5f1a8628e4721771da65ba17d",
+            "file": "src/app/app.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "import { Component } from '@angular/core';\nimport { NgClass } from '@angular/common';\nimport { RouterOutlet } from '@angular/router';\n\ninterface ColorItem {\n  name: string;\n  hex: string;\n  lightText?: boolean;\n}\n\ninterface TypographyItem {\n  name: string;\n  cssClass: string;\n  fontSize: string;\n  fontWeight: string;\n  lineHeight: string;\n  sampleText: string;\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet, NgClass],\n  templateUrl: './app.html',\n  styleUrl: './app.scss'\n})\nexport class App {\n  protected readonly headings: TypographyItem[] = [\n    { name: 'H1 24', cssClass: 'h1', fontSize: '24', fontWeight: 'Semibold', lineHeight: '32', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H2 20', cssClass: 'h2', fontSize: '20', fontWeight: 'Semibold', lineHeight: '28', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H3 16', cssClass: 'h3', fontSize: '16', fontWeight: 'Semibold', lineHeight: '24', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H4 14', cssClass: 'h4', fontSize: '14', fontWeight: 'Semibold', lineHeight: '20', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H5 12', cssClass: 'h5', fontSize: '12', fontWeight: 'Semibold', lineHeight: '16', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H6 10', cssClass: 'h6', fontSize: '10', fontWeight: 'Semibold', lineHeight: '16', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n  ];\n\n  protected readonly bodyStyles: TypographyItem[] = [\n    { name: 'Body 16 Regular', cssClass: 'body-16-regular', fontSize: '16px', fontWeight: 'Regular', lineHeight: '32px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 16 Semibold', cssClass: 'body-16-semibold', fontSize: '16px', fontWeight: 'Semibold', lineHeight: '32px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Regular', cssClass: 'body-14-regular', fontSize: '14px', fontWeight: 'Regular', lineHeight: '28px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Semibold', cssClass: 'body-14-semibold', fontSize: '14px', fontWeight: 'Semibold', lineHeight: '28px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Medium', cssClass: 'body-14-medium', fontSize: '14px', fontWeight: 'Medium', lineHeight: '20px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 12 Medium', cssClass: 'body-12-medium', fontSize: '12px', fontWeight: 'Medium', lineHeight: '12px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 10 Medium', cssClass: 'body-10-medium', fontSize: '10px', fontWeight: 'Medium', lineHeight: '16px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n  ];\n\n  protected readonly baseColors: ColorItem[] = [\n    { name: 'Blue', hex: '#066fd1', lightText: true },\n    { name: 'azure', hex: '#4299e1', lightText: true },\n    { name: 'indigo', hex: '#4263eb', lightText: true },\n    { name: 'purple', hex: '#ae3ec9', lightText: true },\n    { name: 'Pink', hex: '#d6336c', lightText: true },\n    { name: 'Red', hex: '#d63939', lightText: true },\n    { name: 'Orange', hex: '#f76707', lightText: true },\n    { name: 'Yellow', hex: '#f59f00', lightText: true },\n    { name: 'Lime', hex: '#74b816', lightText: true },\n    { name: 'green', hex: '#2fb344', lightText: true },\n    { name: 'teal', hex: '#0ca678', lightText: true },\n    { name: 'Cyan', hex: '#17a2b8', lightText: true },\n  ];\n\n  protected readonly lightColors: ColorItem[] = [\n    { name: 'Blue - Light', hex: '#E6F0FA' },\n    { name: 'azure - Light', hex: '#ECF4FB' },\n    { name: 'indigo - Light', hex: '#ECEFFC' },\n    { name: 'purple - Light', hex: '#F6EBF9' },\n    { name: 'Pink - Light', hex: '#FAEAF0' },\n    { name: 'Red - Light', hex: '#FAEBEB' },\n    { name: 'Orange - Light', hex: '#FEEFE6' },\n    { name: 'Yellow - Light', hex: '#FDF5E5' },\n    { name: 'Lime - Light', hex: '#F1F7E7' },\n    { name: 'Green - Light', hex: '#EAF7EC' },\n    { name: 'teal - Light', hex: '#E6F6F1' },\n    { name: 'Cyan - Light', hex: '#E7F5F7' },\n  ];\n\n  protected readonly grayScale: ColorItem[] = [\n    { name: '50', hex: '#F9FAFB' },\n    { name: '100', hex: '#F3F4F6' },\n    { name: '200', hex: '#E5E7EB' },\n    { name: '300', hex: '#D1D5DB' },\n    { name: '400', hex: '#9CA3AF' },\n    { name: '500', hex: '#6B7280' },\n    { name: '600', hex: '#4B5563', lightText: true },\n    { name: '700', hex: '#374151', lightText: true },\n    { name: '800', hex: '#1F2937', lightText: true },\n    { name: '900', hex: '#111827', lightText: true },\n    { name: '950', hex: '#030712', lightText: true },\n  ];\n\n  protected readonly textColorExamples = [\n    { text: 'This is an example of primary text.', cssClass: 'text-primary' },\n    { text: 'This is an example of secondary text.', cssClass: 'text-secondary' },\n    { text: 'This is an example of body text.', cssClass: 'text-body' },\n    { text: 'This is an example of success text.', cssClass: 'text-success' },\n    { text: 'This is an example of info text.', cssClass: 'text-info' },\n    { text: 'This is an example of warning text.', cssClass: 'text-warning' },\n    { text: 'This is an example of danger text.', cssClass: 'text-danger' },\n    { text: 'This is an example of pink text.', cssClass: 'text-pink' },\n  ];\n\n  protected readonly listItems = ['lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret'];\n}\n",
+            "properties": [
+                {
+                    "name": "hex",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 7
+                },
+                {
+                    "name": "lightText",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "",
+                    "line": 8
+                },
+                {
+                    "name": "name",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 6
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": []
+        },
+        {
+            "name": "TypographyItem",
+            "id": "interface-TypographyItem-76add27dc06b9312ce9cced8bc71824b64f1d14d05fddcee0abaa6599052490bdba9760008dccc49710c57f413ce05cd55f554e5f1a8628e4721771da65ba17d",
+            "file": "src/app/app.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "import { Component } from '@angular/core';\nimport { NgClass } from '@angular/common';\nimport { RouterOutlet } from '@angular/router';\n\ninterface ColorItem {\n  name: string;\n  hex: string;\n  lightText?: boolean;\n}\n\ninterface TypographyItem {\n  name: string;\n  cssClass: string;\n  fontSize: string;\n  fontWeight: string;\n  lineHeight: string;\n  sampleText: string;\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet, NgClass],\n  templateUrl: './app.html',\n  styleUrl: './app.scss'\n})\nexport class App {\n  protected readonly headings: TypographyItem[] = [\n    { name: 'H1 24', cssClass: 'h1', fontSize: '24', fontWeight: 'Semibold', lineHeight: '32', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H2 20', cssClass: 'h2', fontSize: '20', fontWeight: 'Semibold', lineHeight: '28', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H3 16', cssClass: 'h3', fontSize: '16', fontWeight: 'Semibold', lineHeight: '24', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H4 14', cssClass: 'h4', fontSize: '14', fontWeight: 'Semibold', lineHeight: '20', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H5 12', cssClass: 'h5', fontSize: '12', fontWeight: 'Semibold', lineHeight: '16', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H6 10', cssClass: 'h6', fontSize: '10', fontWeight: 'Semibold', lineHeight: '16', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n  ];\n\n  protected readonly bodyStyles: TypographyItem[] = [\n    { name: 'Body 16 Regular', cssClass: 'body-16-regular', fontSize: '16px', fontWeight: 'Regular', lineHeight: '32px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 16 Semibold', cssClass: 'body-16-semibold', fontSize: '16px', fontWeight: 'Semibold', lineHeight: '32px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Regular', cssClass: 'body-14-regular', fontSize: '14px', fontWeight: 'Regular', lineHeight: '28px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Semibold', cssClass: 'body-14-semibold', fontSize: '14px', fontWeight: 'Semibold', lineHeight: '28px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Medium', cssClass: 'body-14-medium', fontSize: '14px', fontWeight: 'Medium', lineHeight: '20px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 12 Medium', cssClass: 'body-12-medium', fontSize: '12px', fontWeight: 'Medium', lineHeight: '12px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 10 Medium', cssClass: 'body-10-medium', fontSize: '10px', fontWeight: 'Medium', lineHeight: '16px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n  ];\n\n  protected readonly baseColors: ColorItem[] = [\n    { name: 'Blue', hex: '#066fd1', lightText: true },\n    { name: 'azure', hex: '#4299e1', lightText: true },\n    { name: 'indigo', hex: '#4263eb', lightText: true },\n    { name: 'purple', hex: '#ae3ec9', lightText: true },\n    { name: 'Pink', hex: '#d6336c', lightText: true },\n    { name: 'Red', hex: '#d63939', lightText: true },\n    { name: 'Orange', hex: '#f76707', lightText: true },\n    { name: 'Yellow', hex: '#f59f00', lightText: true },\n    { name: 'Lime', hex: '#74b816', lightText: true },\n    { name: 'green', hex: '#2fb344', lightText: true },\n    { name: 'teal', hex: '#0ca678', lightText: true },\n    { name: 'Cyan', hex: '#17a2b8', lightText: true },\n  ];\n\n  protected readonly lightColors: ColorItem[] = [\n    { name: 'Blue - Light', hex: '#E6F0FA' },\n    { name: 'azure - Light', hex: '#ECF4FB' },\n    { name: 'indigo - Light', hex: '#ECEFFC' },\n    { name: 'purple - Light', hex: '#F6EBF9' },\n    { name: 'Pink - Light', hex: '#FAEAF0' },\n    { name: 'Red - Light', hex: '#FAEBEB' },\n    { name: 'Orange - Light', hex: '#FEEFE6' },\n    { name: 'Yellow - Light', hex: '#FDF5E5' },\n    { name: 'Lime - Light', hex: '#F1F7E7' },\n    { name: 'Green - Light', hex: '#EAF7EC' },\n    { name: 'teal - Light', hex: '#E6F6F1' },\n    { name: 'Cyan - Light', hex: '#E7F5F7' },\n  ];\n\n  protected readonly grayScale: ColorItem[] = [\n    { name: '50', hex: '#F9FAFB' },\n    { name: '100', hex: '#F3F4F6' },\n    { name: '200', hex: '#E5E7EB' },\n    { name: '300', hex: '#D1D5DB' },\n    { name: '400', hex: '#9CA3AF' },\n    { name: '500', hex: '#6B7280' },\n    { name: '600', hex: '#4B5563', lightText: true },\n    { name: '700', hex: '#374151', lightText: true },\n    { name: '800', hex: '#1F2937', lightText: true },\n    { name: '900', hex: '#111827', lightText: true },\n    { name: '950', hex: '#030712', lightText: true },\n  ];\n\n  protected readonly textColorExamples = [\n    { text: 'This is an example of primary text.', cssClass: 'text-primary' },\n    { text: 'This is an example of secondary text.', cssClass: 'text-secondary' },\n    { text: 'This is an example of body text.', cssClass: 'text-body' },\n    { text: 'This is an example of success text.', cssClass: 'text-success' },\n    { text: 'This is an example of info text.', cssClass: 'text-info' },\n    { text: 'This is an example of warning text.', cssClass: 'text-warning' },\n    { text: 'This is an example of danger text.', cssClass: 'text-danger' },\n    { text: 'This is an example of pink text.', cssClass: 'text-pink' },\n  ];\n\n  protected readonly listItems = ['lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret'];\n}\n",
+            "properties": [
+                {
+                    "name": "cssClass",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 13
+                },
+                {
+                    "name": "fontSize",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 14
+                },
+                {
+                    "name": "fontWeight",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 15
+                },
+                {
+                    "name": "lineHeight",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 16
+                },
+                {
+                    "name": "name",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 12
+                },
+                {
+                    "name": "sampleText",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 17
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": []
+        },
+        {
+            "name": "User",
+            "id": "interface-User-d4821beac0e4a852e513391b7470981c4353fdd95a18628bb68136c8695b489ee15b926e2e5031bc26cf30e1508e0a362c3ee13a06734702b4d15af140e485d5",
+            "file": "src/stories/user.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "export interface User {\n  name: string;\n}\n",
+            "properties": [
+                {
+                    "name": "name",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 2
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": []
+        }
+    ],
+    "injectables": [],
+    "guards": [],
+    "interceptors": [],
+    "classes": [],
+    "directives": [],
+    "components": [
+        {
+            "name": "AlertComponent",
+            "id": "component-AlertComponent-851174cba222e7cfdff0799e90b80ebff8c3355cbe3afa6691a78b4d9e78e5bb938122af49cf179893811cd522c45156d859d83ba9ba02d344e323141967dff2",
+            "file": "src/app/components/alert/alert.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "host": {},
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-alert",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./alert.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "message",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 20,
+                    "required": true
+                },
+                {
+                    "name": "type",
+                    "defaultValue": "'info'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "AlertType",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 19,
+                    "required": false
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, input } from '@angular/core';\n\nexport type AlertType = 'error' | 'warning' | 'success' | 'info';\n\n@Component({\n  selector: 'app-alert',\n  standalone: true,\n  templateUrl: './alert.component.html',\n  styleUrl: './alert.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  host: {\n    '[class.alert--error]': 'type() === \"error\"',\n    '[class.alert--warning]': 'type() === \"warning\"',\n    '[class.alert--success]': 'type() === \"success\"',\n    '[class.alert--info]': 'type() === \"info\"',\n  },\n})\nexport class AlertComponent {\n  type = input<AlertType>('info');\n  message = input.required<string>();\n}\n",
+            "styleUrl": "./alert.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "<div class=\"alert__icon\">\n  @switch (type()) {\n    @case ('error') {\n      <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <circle cx=\"12\" cy=\"12\" r=\"10\"/>\n        <line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/>\n        <circle cx=\"12\" cy=\"16\" r=\"0.5\" fill=\"currentColor\"/>\n      </svg>\n    }\n    @case ('warning') {\n      <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <path d=\"M12 2L2 20h20L12 2z\"/>\n        <line x1=\"12\" y1=\"9\" x2=\"12\" y2=\"13\"/>\n        <circle cx=\"12\" cy=\"17\" r=\"0.5\" fill=\"currentColor\"/>\n      </svg>\n    }\n    @case ('success') {\n      <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <path d=\"M5 12l5 5L20 7\"/>\n      </svg>\n    }\n    @case ('info') {\n      <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <circle cx=\"12\" cy=\"12\" r=\"10\"/>\n        <line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"/>\n        <circle cx=\"12\" cy=\"8\" r=\"0.5\" fill=\"currentColor\"/>\n      </svg>\n    }\n  }\n</div>\n<span class=\"alert__message\">{{ message() }}</span>\n"
+        },
+        {
+            "name": "App",
+            "id": "component-App-76add27dc06b9312ce9cced8bc71824b64f1d14d05fddcee0abaa6599052490bdba9760008dccc49710c57f413ce05cd55f554e5f1a8628e4721771da65ba17d",
+            "file": "src/app/app.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-root",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./app.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [],
+            "propertiesClass": [
+                {
+                    "name": "baseColors",
+                    "defaultValue": "[\n    { name: 'Blue', hex: '#066fd1', lightText: true },\n    { name: 'azure', hex: '#4299e1', lightText: true },\n    { name: 'indigo', hex: '#4263eb', lightText: true },\n    { name: 'purple', hex: '#ae3ec9', lightText: true },\n    { name: 'Pink', hex: '#d6336c', lightText: true },\n    { name: 'Red', hex: '#d63939', lightText: true },\n    { name: 'Orange', hex: '#f76707', lightText: true },\n    { name: 'Yellow', hex: '#f59f00', lightText: true },\n    { name: 'Lime', hex: '#74b816', lightText: true },\n    { name: 'green', hex: '#2fb344', lightText: true },\n    { name: 'teal', hex: '#0ca678', lightText: true },\n    { name: 'Cyan', hex: '#17a2b8', lightText: true },\n  ]",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "ColorItem[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 46,
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                },
+                {
+                    "name": "bodyStyles",
+                    "defaultValue": "[\n    { name: 'Body 16 Regular', cssClass: 'body-16-regular', fontSize: '16px', fontWeight: 'Regular', lineHeight: '32px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 16 Semibold', cssClass: 'body-16-semibold', fontSize: '16px', fontWeight: 'Semibold', lineHeight: '32px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Regular', cssClass: 'body-14-regular', fontSize: '14px', fontWeight: 'Regular', lineHeight: '28px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Semibold', cssClass: 'body-14-semibold', fontSize: '14px', fontWeight: 'Semibold', lineHeight: '28px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Medium', cssClass: 'body-14-medium', fontSize: '14px', fontWeight: 'Medium', lineHeight: '20px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 12 Medium', cssClass: 'body-12-medium', fontSize: '12px', fontWeight: 'Medium', lineHeight: '12px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 10 Medium', cssClass: 'body-10-medium', fontSize: '10px', fontWeight: 'Medium', lineHeight: '16px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n  ]",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "TypographyItem[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 36,
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                },
+                {
+                    "name": "grayScale",
+                    "defaultValue": "[\n    { name: '50', hex: '#F9FAFB' },\n    { name: '100', hex: '#F3F4F6' },\n    { name: '200', hex: '#E5E7EB' },\n    { name: '300', hex: '#D1D5DB' },\n    { name: '400', hex: '#9CA3AF' },\n    { name: '500', hex: '#6B7280' },\n    { name: '600', hex: '#4B5563', lightText: true },\n    { name: '700', hex: '#374151', lightText: true },\n    { name: '800', hex: '#1F2937', lightText: true },\n    { name: '900', hex: '#111827', lightText: true },\n    { name: '950', hex: '#030712', lightText: true },\n  ]",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "ColorItem[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 76,
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                },
+                {
+                    "name": "headings",
+                    "defaultValue": "[\n    { name: 'H1 24', cssClass: 'h1', fontSize: '24', fontWeight: 'Semibold', lineHeight: '32', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H2 20', cssClass: 'h2', fontSize: '20', fontWeight: 'Semibold', lineHeight: '28', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H3 16', cssClass: 'h3', fontSize: '16', fontWeight: 'Semibold', lineHeight: '24', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H4 14', cssClass: 'h4', fontSize: '14', fontWeight: 'Semibold', lineHeight: '20', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H5 12', cssClass: 'h5', fontSize: '12', fontWeight: 'Semibold', lineHeight: '16', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H6 10', cssClass: 'h6', fontSize: '10', fontWeight: 'Semibold', lineHeight: '16', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n  ]",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "TypographyItem[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 27,
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                },
+                {
+                    "name": "lightColors",
+                    "defaultValue": "[\n    { name: 'Blue - Light', hex: '#E6F0FA' },\n    { name: 'azure - Light', hex: '#ECF4FB' },\n    { name: 'indigo - Light', hex: '#ECEFFC' },\n    { name: 'purple - Light', hex: '#F6EBF9' },\n    { name: 'Pink - Light', hex: '#FAEAF0' },\n    { name: 'Red - Light', hex: '#FAEBEB' },\n    { name: 'Orange - Light', hex: '#FEEFE6' },\n    { name: 'Yellow - Light', hex: '#FDF5E5' },\n    { name: 'Lime - Light', hex: '#F1F7E7' },\n    { name: 'Green - Light', hex: '#EAF7EC' },\n    { name: 'teal - Light', hex: '#E6F6F1' },\n    { name: 'Cyan - Light', hex: '#E7F5F7' },\n  ]",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "ColorItem[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 61,
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                },
+                {
+                    "name": "listItems",
+                    "defaultValue": "['lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret']",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 101,
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                },
+                {
+                    "name": "textColorExamples",
+                    "defaultValue": "[\n    { text: 'This is an example of primary text.', cssClass: 'text-primary' },\n    { text: 'This is an example of secondary text.', cssClass: 'text-secondary' },\n    { text: 'This is an example of body text.', cssClass: 'text-body' },\n    { text: 'This is an example of success text.', cssClass: 'text-success' },\n    { text: 'This is an example of info text.', cssClass: 'text-info' },\n    { text: 'This is an example of warning text.', cssClass: 'text-warning' },\n    { text: 'This is an example of danger text.', cssClass: 'text-danger' },\n    { text: 'This is an example of pink text.', cssClass: 'text-pink' },\n  ]",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 90,
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                }
+            ],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": false,
+            "imports": [
+                {
+                    "name": "RouterOutlet"
+                },
+                {
+                    "name": "NgClass"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component } from '@angular/core';\nimport { NgClass } from '@angular/common';\nimport { RouterOutlet } from '@angular/router';\n\ninterface ColorItem {\n  name: string;\n  hex: string;\n  lightText?: boolean;\n}\n\ninterface TypographyItem {\n  name: string;\n  cssClass: string;\n  fontSize: string;\n  fontWeight: string;\n  lineHeight: string;\n  sampleText: string;\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet, NgClass],\n  templateUrl: './app.html',\n  styleUrl: './app.scss'\n})\nexport class App {\n  protected readonly headings: TypographyItem[] = [\n    { name: 'H1 24', cssClass: 'h1', fontSize: '24', fontWeight: 'Semibold', lineHeight: '32', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H2 20', cssClass: 'h2', fontSize: '20', fontWeight: 'Semibold', lineHeight: '28', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H3 16', cssClass: 'h3', fontSize: '16', fontWeight: 'Semibold', lineHeight: '24', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H4 14', cssClass: 'h4', fontSize: '14', fontWeight: 'Semibold', lineHeight: '20', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H5 12', cssClass: 'h5', fontSize: '12', fontWeight: 'Semibold', lineHeight: '16', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n    { name: 'H6 10', cssClass: 'h6', fontSize: '10', fontWeight: 'Semibold', lineHeight: '16', sampleText: 'This will be the sample text of typograph that we are going to use in this project' },\n  ];\n\n  protected readonly bodyStyles: TypographyItem[] = [\n    { name: 'Body 16 Regular', cssClass: 'body-16-regular', fontSize: '16px', fontWeight: 'Regular', lineHeight: '32px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 16 Semibold', cssClass: 'body-16-semibold', fontSize: '16px', fontWeight: 'Semibold', lineHeight: '32px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Regular', cssClass: 'body-14-regular', fontSize: '14px', fontWeight: 'Regular', lineHeight: '28px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Semibold', cssClass: 'body-14-semibold', fontSize: '14px', fontWeight: 'Semibold', lineHeight: '28px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 14 Medium', cssClass: 'body-14-medium', fontSize: '14px', fontWeight: 'Medium', lineHeight: '20px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 12 Medium', cssClass: 'body-12-medium', fontSize: '12px', fontWeight: 'Medium', lineHeight: '12px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n    { name: 'Body 10 Medium', cssClass: 'body-10-medium', fontSize: '10px', fontWeight: 'Medium', lineHeight: '16px', sampleText: 'We used to look up at the sky and wonder at our place in the stars.' },\n  ];\n\n  protected readonly baseColors: ColorItem[] = [\n    { name: 'Blue', hex: '#066fd1', lightText: true },\n    { name: 'azure', hex: '#4299e1', lightText: true },\n    { name: 'indigo', hex: '#4263eb', lightText: true },\n    { name: 'purple', hex: '#ae3ec9', lightText: true },\n    { name: 'Pink', hex: '#d6336c', lightText: true },\n    { name: 'Red', hex: '#d63939', lightText: true },\n    { name: 'Orange', hex: '#f76707', lightText: true },\n    { name: 'Yellow', hex: '#f59f00', lightText: true },\n    { name: 'Lime', hex: '#74b816', lightText: true },\n    { name: 'green', hex: '#2fb344', lightText: true },\n    { name: 'teal', hex: '#0ca678', lightText: true },\n    { name: 'Cyan', hex: '#17a2b8', lightText: true },\n  ];\n\n  protected readonly lightColors: ColorItem[] = [\n    { name: 'Blue - Light', hex: '#E6F0FA' },\n    { name: 'azure - Light', hex: '#ECF4FB' },\n    { name: 'indigo - Light', hex: '#ECEFFC' },\n    { name: 'purple - Light', hex: '#F6EBF9' },\n    { name: 'Pink - Light', hex: '#FAEAF0' },\n    { name: 'Red - Light', hex: '#FAEBEB' },\n    { name: 'Orange - Light', hex: '#FEEFE6' },\n    { name: 'Yellow - Light', hex: '#FDF5E5' },\n    { name: 'Lime - Light', hex: '#F1F7E7' },\n    { name: 'Green - Light', hex: '#EAF7EC' },\n    { name: 'teal - Light', hex: '#E6F6F1' },\n    { name: 'Cyan - Light', hex: '#E7F5F7' },\n  ];\n\n  protected readonly grayScale: ColorItem[] = [\n    { name: '50', hex: '#F9FAFB' },\n    { name: '100', hex: '#F3F4F6' },\n    { name: '200', hex: '#E5E7EB' },\n    { name: '300', hex: '#D1D5DB' },\n    { name: '400', hex: '#9CA3AF' },\n    { name: '500', hex: '#6B7280' },\n    { name: '600', hex: '#4B5563', lightText: true },\n    { name: '700', hex: '#374151', lightText: true },\n    { name: '800', hex: '#1F2937', lightText: true },\n    { name: '900', hex: '#111827', lightText: true },\n    { name: '950', hex: '#030712', lightText: true },\n  ];\n\n  protected readonly textColorExamples = [\n    { text: 'This is an example of primary text.', cssClass: 'text-primary' },\n    { text: 'This is an example of secondary text.', cssClass: 'text-secondary' },\n    { text: 'This is an example of body text.', cssClass: 'text-body' },\n    { text: 'This is an example of success text.', cssClass: 'text-success' },\n    { text: 'This is an example of info text.', cssClass: 'text-info' },\n    { text: 'This is an example of warning text.', cssClass: 'text-warning' },\n    { text: 'This is an example of danger text.', cssClass: 'text-danger' },\n    { text: 'This is an example of pink text.', cssClass: 'text-pink' },\n  ];\n\n  protected readonly listItems = ['lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret', 'lorem ipsum doloret'];\n}\n",
+            "styleUrl": "./app.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "<main class=\"design-system\">\n  <!-- Typography Section -->\n  <article class=\"typography-showcase\">\n    <!-- Headings Section -->\n    <section class=\"typography-section\">\n      <div class=\"font-display\">\n        <h1 class=\"font-name font-name--regular\">Inter</h1>\n        <div class=\"font-preview\">\n          <div class=\"alphabet-display\">\n            <p class=\"alphabet uppercase\">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>\n            <p class=\"alphabet lowercase\">abcdefghijklmnopqrstuvwxyz</p>\n            <p class=\"alphabet numbers\">1234567890</p>\n          </div>\n          <span class=\"aa-display\">Aa</span>\n        </div>\n      </div>\n\n      <hr class=\"divider\" />\n\n      <div class=\"typography-list\">\n        @for (heading of headings; track heading.name) {\n          <div class=\"typography-row\">\n            <div class=\"typography-specs\">\n              <span class=\"spec-name\">{{ heading.name }}</span>\n              <div class=\"spec-details\">\n                <p>Font Size: {{ heading.fontSize }}</p>\n                <p>Font Weight: {{ heading.fontWeight }}</p>\n                <p>Line Height: {{ heading.lineHeight }}</p>\n              </div>\n            </div>\n            <p class=\"typography-sample\" [ngClass]=\"'sample-' + heading.cssClass\">{{ heading.sampleText }}</p>\n          </div>\n          <hr class=\"divider divider--light\" />\n        }\n      </div>\n    </section>\n\n    <!-- Body Section -->\n    <section class=\"typography-section\">\n      <h2 class=\"section-label\">For BODY</h2>\n\n      <div class=\"font-display font-display--body\">\n        <div class=\"font-name-container\">\n          <h1 class=\"font-name font-name--semibold\">Inter</h1>\n        </div>\n      </div>\n\n      <div class=\"font-preview font-preview--semibold\">\n        <div class=\"alphabet-display\">\n          <p class=\"alphabet uppercase\">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>\n          <p class=\"alphabet lowercase\">abcdefghijklmnopqrstuvwxyz</p>\n          <p class=\"alphabet numbers\">1234567890</p>\n        </div>\n        <span class=\"aa-display aa-display--small\">Aa</span>\n      </div>\n\n      <hr class=\"divider\" />\n\n      <h2 class=\"section-label\">Inter (for Body):</h2>\n\n      <div class=\"typography-list\">\n        @for (body of bodyStyles; track body.name) {\n          <div class=\"typography-row\">\n            <div class=\"typography-specs\">\n              <span class=\"spec-name\">{{ body.name }}:</span>\n              <div class=\"spec-details\">\n                <p>Font Size: {{ body.fontSize }}</p>\n                <p>Font Weight: {{ body.fontWeight }}</p>\n                <p>Line Height: {{ body.lineHeight }}</p>\n              </div>\n            </div>\n            <p class=\"typography-sample\" [ngClass]=\"'sample-' + body.cssClass\">{{ body.sampleText }}</p>\n          </div>\n        }\n      </div>\n    </section>\n  </article>\n\n  <!-- Typography Examples Section -->\n  <article class=\"typography-examples\">\n    <!-- Text Layouts -->\n    <section class=\"text-layout\">\n      <div class=\"text-block text-block--full\">\n        <h3 class=\"text-block__title\">1/1 Text</h3>\n        <p class=\"text-block__content\">I'm not a witch. Now, look here, my good man. Oh! Come and see the violence inherent in the system! Help, help, I'm being repressed! Well, I didn't vote for you. You can't expect to wield supreme power just 'cause some watery tart threw a sword at you! Bring her forward! He hasn't got shit all over him. He hasn't got shit all over him. We shall say 'Ni' again to you, if you do not appease us.</p>\n        <p class=\"text-block__content\">Well, we did do the nose. Why? Now, look here, my good man. Be quiet! Well, what do you want?</p>\n      </div>\n\n      <div class=\"text-columns text-columns--half\">\n        <div class=\"text-block\">\n          <h3 class=\"text-block__title text-block__title--h2\">1/2 Text</h3>\n          <p class=\"text-block__content\">What do you mean? We shall say 'Ni' again to you, if you do not appease us. I have to push the pram a lot. No, no, no! Yes, yes. A bit. But she's got a wart. What a strange person.</p>\n        </div>\n        <div class=\"text-block\">\n          <h3 class=\"text-block__title text-block__title--h2\">1/2 Text</h3>\n          <p class=\"text-block__content\">And this isn't my nose. This is a false one. We found them. Listen. Strange women lying in ponds distributing swords is no basis for a system of government. Supreme executive power derives from a mandate from the masses, not from some farcical aquatic ceremony.</p>\n        </div>\n      </div>\n\n      <div class=\"text-columns text-columns--third\">\n        <div class=\"text-block\">\n          <h3 class=\"text-block__title text-block__title--h3\">1/3 Text</h3>\n          <p class=\"text-block__content\">Knights of Ni, we are but simple travelers who seek the enchanter who lives beyond these woods. Why? Well, what do you want? …Are you suggesting that coconuts migrate?</p>\n        </div>\n        <div class=\"text-block text-block--two-thirds\">\n          <h3 class=\"text-block__title text-block__title--h3\">2/3 Text</h3>\n          <p class=\"text-block__content\">Well, I got better. Knights of Ni, we are but simple travelers who seek the enchanter who lives beyond these woods. Found them? In Mercia?! The coconut's tropical! A newt? …Are you suggesting that coconuts migrate?</p>\n        </div>\n      </div>\n    </section>\n\n    <!-- Lists -->\n    <section class=\"lists-section\">\n      <div class=\"list-columns\">\n        <div class=\"list-block\">\n          <h3 class=\"list-block__title\">Unordered list</h3>\n          <ul class=\"list list--unordered\">\n            @for (item of listItems; track $index) {\n              <li>{{ item }}</li>\n            }\n          </ul>\n        </div>\n        <div class=\"list-block\">\n          <h3 class=\"list-block__title\">Ordered list</h3>\n          <ol class=\"list list--ordered\">\n            @for (item of listItems; track $index) {\n              <li>{{ item }}</li>\n            }\n          </ol>\n        </div>\n        <div class=\"list-block\">\n          <h3 class=\"list-block__title\">Unstyled list</h3>\n          <ul class=\"list list--unstyled\">\n            @for (item of listItems; track $index) {\n              <li>{{ item }}</li>\n            }\n          </ul>\n        </div>\n      </div>\n    </section>\n\n    <!-- Blockquote -->\n    <section class=\"blockquote-section\">\n      <h3 class=\"section-heading\">Blockquote</h3>\n      <blockquote class=\"blockquote\">\n        <p>I don't want to talk to you no more, you empty-headed animal food trough water! I fart in your general direction! Your mother was a hamster and your father smelt of elderberries! Now leave before I am forced to taunt you a second time! The nose?</p>\n        <footer>— Julius Cesar</footer>\n      </blockquote>\n    </section>\n\n    <!-- Text Elements, Colors, and Addresses -->\n    <section class=\"text-features\">\n      <div class=\"feature-columns\">\n        <div class=\"feature-block\">\n          <h3 class=\"feature-block__title\">Text elements</h3>\n          <p class=\"feature-item\">You can use the mark tag to <mark>highlight</mark> text.</p>\n          <p class=\"feature-item feature-item--deleted\">This line of text is meant to be treated as deleted</p>\n          <p class=\"feature-item feature-item--underline\">This line of text will render as underlined.</p>\n          <p class=\"feature-item feature-item--small\">This line of text is meant to be treated as fine print.</p>\n          <p class=\"feature-item\">The following snippet of text is <strong>rendered as bold text.</strong></p>\n          <p class=\"feature-item\">The following snippet of text is <em>rendered as italicized text.</em></p>\n          <p class=\"feature-item\">The following snippet of text show useful keyboard shortcut: <kbd>⌘</kbd> + <kbd>C</kbd> or <kbd>ctrl</kbd> + <kbd>C</kbd>.</p>\n        </div>\n\n        <div class=\"feature-block\">\n          <h3 class=\"feature-block__title\">Text color</h3>\n          @for (example of textColorExamples; track example.cssClass) {\n            <p class=\"feature-item\" [ngClass]=\"example.cssClass\">{{ example.text }}</p>\n          }\n        </div>\n\n        <div class=\"feature-block\">\n          <h3 class=\"feature-block__title\">Addresses</h3>\n          <address class=\"address\">\n            <strong>Twitter, Inc.</strong>\n            <span>1355 Market Street, Suite 900</span>\n            <span>San Francisco, CA 94103</span>\n            <span>P: (123) 456 7890</span>\n          </address>\n          <address class=\"address address--contact\">\n            <span>Full name</span>\n            <a href=\"mailto:first.last@example.com\" class=\"link\">first.last&#64;example.com</a>\n          </address>\n        </div>\n      </div>\n    </section>\n  </article>\n\n  <!-- Color Palette Section -->\n  <article class=\"color-palette\">\n    <section class=\"color-section\">\n      <h2 class=\"section-title\">Base Color</h2>\n      <div class=\"color-grid\">\n        @for (color of baseColors; track color.name) {\n          <div class=\"color-card\" [style.background-color]=\"color.hex\">\n            <span class=\"color-name\" [class.light-text]=\"color.lightText\">{{ color.name }}</span>\n            <span class=\"color-hex\" [class.light-text]=\"color.lightText\">{{ color.hex }}</span>\n          </div>\n        }\n      </div>\n    </section>\n\n    <section class=\"color-section\">\n      <h2 class=\"section-title\">Light Color</h2>\n      <div class=\"color-grid\">\n        @for (color of lightColors; track color.name) {\n          <div class=\"color-card\" [style.background-color]=\"color.hex\">\n            <span class=\"color-name\">{{ color.name }}</span>\n            <span class=\"color-hex\">{{ color.hex }}</span>\n          </div>\n        }\n      </div>\n    </section>\n\n    <section class=\"color-section\">\n      <h2 class=\"section-title\">Container</h2>\n      <div class=\"color-grid\">\n        @for (color of grayScale; track color.name) {\n          <div class=\"color-card\" [style.background-color]=\"color.hex\">\n            <span class=\"color-name\" [class.light-text]=\"color.lightText\">{{ color.name }}</span>\n            <span class=\"color-hex\" [class.light-text]=\"color.lightText\">{{ color.hex }}</span>\n          </div>\n        }\n      </div>\n    </section>\n  </article>\n</main>\n\n<router-outlet />\n"
+        },
+        {
+            "name": "BadgeComponent",
+            "id": "component-BadgeComponent-0a35caa0a662b18eec657b630e1858648e494c2980802925af4a5082a24063c64bf3eeaf037a4dcb626c07f4e820c1246d514916a20df34419ad446af11f492a",
+            "file": "src/app/components/badge/badge.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-badge",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./badge.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "color",
+                    "defaultValue": "'default'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "BadgeColor",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 32,
+                    "required": false
+                },
+                {
+                    "name": "count",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number | string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 31,
+                    "required": true
+                },
+                {
+                    "name": "label",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 30,
+                    "required": true
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "CommonModule",
+                    "type": "module"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, input } from '@angular/core';\nimport { CommonModule } from '@angular/common';\n\nexport type BadgeColor =\n  | 'default'\n  | 'blue'\n  | 'azure'\n  | 'indigo'\n  | 'purple'\n  | 'pink'\n  | 'red'\n  | 'orange'\n  | 'yellow'\n  | 'lime'\n  | 'green'\n  | 'teal'\n  | 'cyan'\n  | 'dark'\n  | 'light';\n\n@Component({\n  selector: 'app-badge',\n  standalone: true,\n  imports: [CommonModule],\n  templateUrl: './badge.component.html',\n  styleUrl: './badge.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class BadgeComponent {\n  label = input.required<string>();\n  count = input.required<number | string>();\n  color = input<BadgeColor>('default');\n}\n",
+            "styleUrl": "./badge.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "<div class=\"badge\">\n  <span class=\"badge__label\">{{ label() }}</span>\n  <div class=\"badge__pill\" [class]=\"'badge__pill--' + color()\">\n    <div class=\"badge__pill-inner\">\n      <span class=\"badge__count\">{{ count() }}</span>\n    </div>\n  </div>\n</div>\n"
+        },
+        {
+            "name": "ButtonComponent",
+            "id": "component-ButtonComponent-7151735f393f917b8c5cbb401f98e59ba1c70b824198d282392549775794a0a05de51d9033571b2bf0bd59b1663444764cb7aaf1b9eeefe2ff40b9535911ba3e",
+            "file": "src/app/components/button/button.component.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "host": {},
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-button",
+            "styleUrls": [],
+            "styles": [],
+            "template": "<ng-content></ng-content>",
+            "templateUrl": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "color",
+                    "defaultValue": "'primary'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 19,
+                    "type": "ButtonColor",
+                    "decorators": []
+                },
+                {
+                    "name": "disabled",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 22,
+                    "type": "boolean",
+                    "decorators": []
+                },
+                {
+                    "name": "shape",
+                    "defaultValue": "'default'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 21,
+                    "type": "ButtonShape",
+                    "decorators": []
+                },
+                {
+                    "name": "variant",
+                    "defaultValue": "'solid'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 20,
+                    "type": "ButtonVariant",
+                    "decorators": []
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component, Input } from '@angular/core';\n\nexport type ButtonColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'dark' | 'light';\nexport type ButtonVariant = 'solid' | 'outline' | 'ghost';\nexport type ButtonShape = 'default' | 'square' | 'pill';\n\n@Component({\n  selector: 'app-button',\n  standalone: true,\n  template: `<ng-content></ng-content>`,\n  styleUrl: './button.component.scss',\n  host: {\n    '[class]': 'hostClasses',\n    '[attr.disabled]': 'disabled || null',\n    '[class.btn-disabled]': 'disabled'\n  }\n})\nexport class ButtonComponent {\n  @Input() color: ButtonColor = 'primary';\n  @Input() variant: ButtonVariant = 'solid';\n  @Input() shape: ButtonShape = 'default';\n  @Input() disabled = false;\n\n  get hostClasses(): string {\n    return `btn btn-${this.color} btn-${this.variant} btn-${this.shape}`;\n  }\n}\n",
+            "styleUrl": "./button.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "accessors": {
+                "hostClasses": {
+                    "name": "hostClasses",
+                    "getSignature": {
+                        "name": "hostClasses",
+                        "type": "string",
+                        "returnType": "string",
+                        "line": 24
+                    }
+                }
+            }
+        },
+        {
+            "name": "CardBodyComponent",
+            "id": "component-CardBodyComponent-aabe45a9d90aac2bae35dbca1ec01797c4b10def78f2b86ccae8583edfd590264e8fb702db480b64eaa45375e26d0b4b58fce4d6c59d8145af0729c054ff1a92",
+            "file": "src/app/components/card/card-body.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-card-body",
+            "styleUrls": [],
+            "styles": [
+                "\n    :host {\n      display: block;\n      padding: 16px 20px;\n    }\n\n    .card-body__title {\n      margin: 0 0 16px 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 16px;\n      font-weight: 600;\n      line-height: 24px;\n      color: var(--color-gray-700, #374151);\n    }\n\n    :host ::ng-deep p {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 14px;\n      font-weight: 400;\n      line-height: 20px;\n      color: var(--color-gray-700, #374151);\n    }\n  "
+            ],
+            "template": "@if (title()) {\n  <h3 class=\"card-body__title\">{{ title() }}</h3>\n}\n<ng-content></ng-content>\n",
+            "templateUrl": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "title",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 39,
+                    "required": false
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component, ChangeDetectionStrategy, input } from '@angular/core';\n\n@Component({\n  selector: 'app-card-body',\n  standalone: true,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    @if (title()) {\n      <h3 class=\"card-body__title\">{{ title() }}</h3>\n    }\n    <ng-content></ng-content>\n  `,\n  styles: `\n    :host {\n      display: block;\n      padding: 16px 20px;\n    }\n\n    .card-body__title {\n      margin: 0 0 16px 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 16px;\n      font-weight: 600;\n      line-height: 24px;\n      color: var(--color-gray-700, #374151);\n    }\n\n    :host ::ng-deep p {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 14px;\n      font-weight: 400;\n      line-height: 20px;\n      color: var(--color-gray-700, #374151);\n    }\n  `,\n})\nexport class CardBodyComponent {\n  title = input<string>();\n}\n",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "\n    :host {\n      display: block;\n      padding: 16px 20px;\n    }\n\n    .card-body__title {\n      margin: 0 0 16px 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 16px;\n      font-weight: 600;\n      line-height: 24px;\n      color: var(--color-gray-700, #374151);\n    }\n\n    :host ::ng-deep p {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 14px;\n      font-weight: 400;\n      line-height: 20px;\n      color: var(--color-gray-700, #374151);\n    }\n  \n",
+            "extends": []
+        },
+        {
+            "name": "CardComponent",
+            "id": "component-CardComponent-c16208485e60ee5246fdd3345404c7d9410ee7a300521784eb941cfaa4e10086b8aac06f592a2cebbeed05ce70db9bdf39f55d3568b0505c2b04a98ab2effcae",
+            "file": "src/app/components/card/card.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "host": {},
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-card",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./card.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "active",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 29,
+                    "required": false
+                },
+                {
+                    "name": "hoverable",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 28,
+                    "required": false
+                },
+                {
+                    "name": "inactive",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 30,
+                    "required": false
+                },
+                {
+                    "name": "statusColor",
+                    "defaultValue": "'primary'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardStatusColor",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 27,
+                    "required": false
+                },
+                {
+                    "name": "statusPosition",
+                    "defaultValue": "'none'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardStatusPosition",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 26,
+                    "required": false
+                },
+                {
+                    "name": "variant",
+                    "defaultValue": "'default'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardVariant",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 25,
+                    "required": false
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "NgClass"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component, ChangeDetectionStrategy, input } from '@angular/core';\nimport { NgClass } from '@angular/common';\n\nexport type CardVariant = 'default' | 'borderless' | 'stacked';\nexport type CardStatusPosition = 'none' | 'top' | 'bottom' | 'left';\nexport type CardStatusColor = 'primary' | 'success' | 'warning' | 'danger' | 'info';\n\n@Component({\n  selector: 'app-card',\n  standalone: true,\n  imports: [NgClass],\n  templateUrl: './card.component.html',\n  styleUrl: './card.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  host: {\n    class: 'card',\n    '[class.card--borderless]': 'variant() === \"borderless\"',\n    '[class.card--stacked]': 'variant() === \"stacked\"',\n    '[class.card--hover]': 'hoverable()',\n    '[class.card--active]': 'active()',\n    '[class.card--inactive]': 'inactive()',\n  },\n})\nexport class CardComponent {\n  variant = input<CardVariant>('default');\n  statusPosition = input<CardStatusPosition>('none');\n  statusColor = input<CardStatusColor>('primary');\n  hoverable = input(false);\n  active = input(false);\n  inactive = input(false);\n}\n",
+            "styleUrl": "./card.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "@if (statusPosition() === 'top') {\n  <div class=\"card__status card__status--top\" [ngClass]=\"'card__status--' + statusColor()\"></div>\n}\n@if (statusPosition() === 'left') {\n  <div class=\"card__status card__status--left\" [ngClass]=\"'card__status--' + statusColor()\"></div>\n}\n\n<ng-content select=\"[cardHeader]\"></ng-content>\n<ng-content></ng-content>\n<ng-content select=\"[cardFooter]\"></ng-content>\n\n@if (statusPosition() === 'bottom') {\n  <div class=\"card__status card__status--bottom\" [ngClass]=\"'card__status--' + statusColor()\"></div>\n}\n"
+        },
+        {
+            "name": "CardFooterComponent",
+            "id": "component-CardFooterComponent-b9ed8b6ea5bc564d17bfe41fbe27ec150f9d0a8c75aa5b23608143750a070d4131290640768b41199b6428071758cbad24b9edea43fdb7116cecff7d9c696bd2",
+            "file": "src/app/components/card/card-footer.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "host": {},
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-card-footer",
+            "styleUrls": [],
+            "styles": [
+                "\n    :host {\n      display: flex;\n      align-items: center;\n      padding: 16px 20px;\n      border-top: 1px solid var(--color-gray-200, #e5e7eb);\n      gap: 12px;\n    }\n\n    :host(.card-footer--transparent) {\n      border-top: none;\n      background: transparent;\n    }\n\n    :host(.card-footer--muted) {\n      background: var(--color-gray-100, #f3f4f6);\n    }\n\n    :host ::ng-deep p {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 14px;\n      font-weight: 400;\n      line-height: 20px;\n      color: var(--color-gray-500, #6b7280);\n    }\n  "
+            ],
+            "template": "<ng-content></ng-content>",
+            "templateUrl": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "muted",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 43,
+                    "required": false
+                },
+                {
+                    "name": "transparent",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 42,
+                    "required": false
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component, ChangeDetectionStrategy, input } from '@angular/core';\n\n@Component({\n  selector: 'app-card-footer',\n  standalone: true,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<ng-content></ng-content>`,\n  styles: `\n    :host {\n      display: flex;\n      align-items: center;\n      padding: 16px 20px;\n      border-top: 1px solid var(--color-gray-200, #e5e7eb);\n      gap: 12px;\n    }\n\n    :host(.card-footer--transparent) {\n      border-top: none;\n      background: transparent;\n    }\n\n    :host(.card-footer--muted) {\n      background: var(--color-gray-100, #f3f4f6);\n    }\n\n    :host ::ng-deep p {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 14px;\n      font-weight: 400;\n      line-height: 20px;\n      color: var(--color-gray-500, #6b7280);\n    }\n  `,\n  host: {\n    '[class.card-footer--transparent]': 'transparent()',\n    '[class.card-footer--muted]': 'muted()',\n    cardFooter: '',\n  },\n})\nexport class CardFooterComponent {\n  transparent = input(false);\n  muted = input(false);\n}\n",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "\n    :host {\n      display: flex;\n      align-items: center;\n      padding: 16px 20px;\n      border-top: 1px solid var(--color-gray-200, #e5e7eb);\n      gap: 12px;\n    }\n\n    :host(.card-footer--transparent) {\n      border-top: none;\n      background: transparent;\n    }\n\n    :host(.card-footer--muted) {\n      background: var(--color-gray-100, #f3f4f6);\n    }\n\n    :host ::ng-deep p {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 14px;\n      font-weight: 400;\n      line-height: 20px;\n      color: var(--color-gray-500, #6b7280);\n    }\n  \n",
+            "extends": []
+        },
+        {
+            "name": "CardHeaderComponent",
+            "id": "component-CardHeaderComponent-915412aaf32714b491e58c6b0dab8cbc5320e8189d5c9cc189b71d3fa37966fef1689cc5b0c2fffedc6fb9c5836affe13345e3088c703716673bb2352f3172d1",
+            "file": "src/app/components/card/card-header.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "host": {},
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-card-header",
+            "styleUrls": [],
+            "styles": [
+                "\n    :host {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      padding: 16px 20px;\n      border-bottom: 1px solid var(--color-gray-200, #e5e7eb);\n      gap: 12px;\n    }\n\n    :host(.card-header--background) {\n      background: var(--color-gray-100, #f3f4f6);\n    }\n\n    :host(.card-header--no-border) {\n      border-bottom: none;\n    }\n\n    .card-header__content {\n      flex: 1;\n      min-width: 0;\n    }\n\n    .card-header__title {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 16px;\n      font-weight: 600;\n      line-height: 24px;\n      color: var(--color-gray-700, #374151);\n    }\n\n    .card-header__subtitle {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 14px;\n      font-weight: 400;\n      line-height: 20px;\n      color: var(--color-gray-500, #6b7280);\n    }\n  "
+            ],
+            "template": "<div class=\"card-header__content\">\n  @if (title()) {\n    <h3 class=\"card-header__title\">{{ title() }}</h3>\n  }\n  @if (subtitle()) {\n    <p class=\"card-header__subtitle\">{{ subtitle() }}</p>\n  }\n</div>\n<ng-content></ng-content>\n",
+            "templateUrl": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "background",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 68,
+                    "required": false
+                },
+                {
+                    "name": "noBorder",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 69,
+                    "required": false
+                },
+                {
+                    "name": "subtitle",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 67,
+                    "required": false
+                },
+                {
+                    "name": "title",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 66,
+                    "required": false
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component, ChangeDetectionStrategy, input } from '@angular/core';\n\n@Component({\n  selector: 'app-card-header',\n  standalone: true,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <div class=\"card-header__content\">\n      @if (title()) {\n        <h3 class=\"card-header__title\">{{ title() }}</h3>\n      }\n      @if (subtitle()) {\n        <p class=\"card-header__subtitle\">{{ subtitle() }}</p>\n      }\n    </div>\n    <ng-content></ng-content>\n  `,\n  styles: `\n    :host {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      padding: 16px 20px;\n      border-bottom: 1px solid var(--color-gray-200, #e5e7eb);\n      gap: 12px;\n    }\n\n    :host(.card-header--background) {\n      background: var(--color-gray-100, #f3f4f6);\n    }\n\n    :host(.card-header--no-border) {\n      border-bottom: none;\n    }\n\n    .card-header__content {\n      flex: 1;\n      min-width: 0;\n    }\n\n    .card-header__title {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 16px;\n      font-weight: 600;\n      line-height: 24px;\n      color: var(--color-gray-700, #374151);\n    }\n\n    .card-header__subtitle {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 14px;\n      font-weight: 400;\n      line-height: 20px;\n      color: var(--color-gray-500, #6b7280);\n    }\n  `,\n  host: {\n    '[class.card-header--background]': 'background()',\n    '[class.card-header--no-border]': 'noBorder()',\n    cardHeader: '',\n  },\n})\nexport class CardHeaderComponent {\n  title = input<string>();\n  subtitle = input<string>();\n  background = input(false);\n  noBorder = input(false);\n}\n",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "\n    :host {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      padding: 16px 20px;\n      border-bottom: 1px solid var(--color-gray-200, #e5e7eb);\n      gap: 12px;\n    }\n\n    :host(.card-header--background) {\n      background: var(--color-gray-100, #f3f4f6);\n    }\n\n    :host(.card-header--no-border) {\n      border-bottom: none;\n    }\n\n    .card-header__content {\n      flex: 1;\n      min-width: 0;\n    }\n\n    .card-header__title {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 16px;\n      font-weight: 600;\n      line-height: 24px;\n      color: var(--color-gray-700, #374151);\n    }\n\n    .card-header__subtitle {\n      margin: 0;\n      font-family: var(--font-family-base, 'Inter', sans-serif);\n      font-size: 14px;\n      font-weight: 400;\n      line-height: 20px;\n      color: var(--color-gray-500, #6b7280);\n    }\n  \n",
+            "extends": []
+        },
+        {
+            "name": "CheckboxComponent",
+            "id": "component-CheckboxComponent-3d1b61db2c2831ecec9c2d2dda6c47c00ce702490d7438c9cfc1f522476b6435236bc37fde0e90341e3559e31627d3253f064206a8cb87b4c50654d55ada7606",
+            "file": "src/app/components/checkbox/checkbox.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-checkbox",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./checkbox.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "checked",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 13,
+                    "required": false
+                },
+                {
+                    "name": "description",
+                    "defaultValue": "''",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 15,
+                    "required": false
+                },
+                {
+                    "name": "disabled",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 16,
+                    "required": false
+                },
+                {
+                    "name": "label",
+                    "defaultValue": "''",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 14,
+                    "required": false
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "checkedChange",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18,
+                    "required": false
+                }
+            ],
+            "propertiesClass": [
+                {
+                    "name": "boxClass",
+                    "defaultValue": "computed(() => ({\n    'checkbox-box': true,\n    'checkbox-box--checked': this.checked(),\n    'checkbox-box--disabled': this.disabled(),\n  }))",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 20
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "toggle",
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 26,
+                    "deprecated": false,
+                    "deprecationMessage": ""
+                }
+            ],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "CommonModule",
+                    "type": "module"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, input, output, computed } from '@angular/core';\nimport { CommonModule } from '@angular/common';\n\n@Component({\n  selector: 'app-checkbox',\n  standalone: true,\n  imports: [CommonModule],\n  templateUrl: './checkbox.component.html',\n  styleUrl: './checkbox.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class CheckboxComponent {\n  checked = input<boolean>(false);\n  label = input<string>('');\n  description = input<string>('');\n  disabled = input<boolean>(false);\n\n  checkedChange = output<boolean>();\n\n  boxClass = computed(() => ({\n    'checkbox-box': true,\n    'checkbox-box--checked': this.checked(),\n    'checkbox-box--disabled': this.disabled(),\n  }));\n\n  toggle() {\n    if (!this.disabled()) {\n      this.checkedChange.emit(!this.checked());\n    }\n  }\n}\n",
+            "styleUrl": "./checkbox.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "<label class=\"checkbox-container\" (click)=\"toggle()\">\n  <span class=\"checkbox-wrapper\">\n    <span [ngClass]=\"boxClass()\">\n      @if (checked()) {\n        <svg class=\"checkbox-checkmark\" viewBox=\"0 0 14 14\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M3 7L6 10L11 4\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n        </svg>\n      }\n    </span>\n  </span>\n  <span class=\"checkbox-content\">\n    @if (label()) {\n      <span class=\"checkbox-label\">{{ label() }}</span>\n    }\n    @if (description()) {\n      <span class=\"checkbox-description\">{{ description() }}</span>\n    }\n  </span>\n</label>\n"
+        },
+        {
+            "name": "InputGroupComponent",
+            "id": "component-InputGroupComponent-45ada96e18f5fc7cc44e8c32608d5e3f799d12ed7b47352cb800d2f247e74a3f5369211fb181613d871a14cd3d205a1c37b18615cd649a2852e8a023d7391403",
+            "file": "src/app/components/input-group/input-group.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-input-group",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./input-group.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "appendText",
+                    "defaultValue": "null",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string | null",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 12,
+                    "required": false
+                },
+                {
+                    "name": "placeholder",
+                    "defaultValue": "''",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 13,
+                    "required": false
+                },
+                {
+                    "name": "prependText",
+                    "defaultValue": "null",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string | null",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 11,
+                    "required": false
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, input } from '@angular/core';\n\n@Component({\n  selector: 'app-input-group',\n  standalone: true,\n  templateUrl: './input-group.component.html',\n  styleUrl: './input-group.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class InputGroupComponent {\n  prependText = input<string | null>(null);\n  appendText = input<string | null>(null);\n  placeholder = input<string>('');\n}\n",
+            "styleUrl": "./input-group.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "<div class=\"input-group\">\n  @if (prependText()) {\n    <div class=\"addon addon-prepend\">\n      <span class=\"addon-text\">{{ prependText() }}</span>\n    </div>\n  }\n  <input\n    type=\"text\"\n    class=\"input-field\"\n    [class.has-prepend]=\"prependText()\"\n    [class.has-append]=\"appendText()\"\n    [class.has-both]=\"prependText() && appendText()\"\n    [placeholder]=\"placeholder()\"\n  />\n  @if (appendText()) {\n    <div class=\"addon addon-append\">\n      <span class=\"addon-text\">{{ appendText() }}</span>\n    </div>\n  }\n</div>\n"
+        },
+        {
+            "name": "RangeInputShowcaseComponent",
+            "id": "component-RangeInputShowcaseComponent-ca07ed38ec7d2f20c10b2c5cd989554c0dc32d513a27fe45b6e6886298df107a29f0fc69070fe5dbceffbe55e5f8d0e47cbea20e168030a254814ebd2a763e77",
+            "file": "src/app/components/range-input-showcase/range-input-showcase.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-range-input-showcase",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./range-input-showcase.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "RangeSliderComponent",
+                    "type": "component"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { ChangeDetectionStrategy, Component } from '@angular/core';\nimport { RangeSliderComponent } from '../range-slider/range-slider.component';\n\n@Component({\n  selector: 'app-range-input-showcase',\n  standalone: true,\n  imports: [RangeSliderComponent],\n  templateUrl: './range-input-showcase.component.html',\n  styleUrl: './range-input-showcase.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class RangeInputShowcaseComponent {}\n",
+            "styleUrl": "./range-input-showcase.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "<div class=\"showcase-container\">\n  <div class=\"title-row\">\n    <span class=\"title\">Range input</span>\n  </div>\n  <div class=\"sliders-container\">\n    <app-range-slider [value]=\"38.22\" [showFill]=\"false\" />\n    <app-range-slider [value]=\"17.28\" [showFill]=\"true\" color=\"blue\" />\n    <app-range-slider [minValue]=\"61.78\" [maxValue]=\"82.20\" [showFill]=\"true\" color=\"blue\" />\n    <app-range-slider [value]=\"40.84\" [showFill]=\"true\" color=\"green\" />\n  </div>\n</div>\n"
+        },
+        {
+            "name": "RangeSliderComponent",
+            "id": "component-RangeSliderComponent-ed70745050caf14a6d77046b6f1ad6f4ff28199dc36eab535586dd1e7d12031d0bc15f52b78da79e80b178364d4281409c278811d09f98a9987cc2006eb3c78b",
+            "file": "src/app/components/range-slider/range-slider.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-range-slider",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./range-slider.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "color",
+                    "defaultValue": "'blue'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "SliderColor",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18,
+                    "required": false
+                },
+                {
+                    "name": "maxValue",
+                    "defaultValue": "null",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number | null",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 17,
+                    "required": false
+                },
+                {
+                    "name": "minValue",
+                    "defaultValue": "null",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number | null",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 16,
+                    "required": false
+                },
+                {
+                    "name": "showFill",
+                    "defaultValue": "true",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 19,
+                    "required": false
+                },
+                {
+                    "name": "value",
+                    "defaultValue": "0",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 15,
+                    "required": false
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [
+                {
+                    "name": "colorHex",
+                    "defaultValue": "computed(() => {\n    return this.color() === 'green' ? '#2FB344' : '#066FD1';\n  })",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 56
+                },
+                {
+                    "name": "fillLeft",
+                    "defaultValue": "computed(() => {\n    if (this.isRangeSlider()) {\n      return this.minHandlePosition() + 6;\n    }\n    return 0;\n  })",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 49
+                },
+                {
+                    "name": "fillWidth",
+                    "defaultValue": "computed(() => {\n    if (this.isRangeSlider()) {\n      return this.maxHandlePosition() - this.minHandlePosition();\n    }\n    return this.handlePosition() + 6;\n  })",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 42
+                },
+                {
+                    "name": "handlePosition",
+                    "defaultValue": "computed(() => {\n    if (this.isRangeSlider()) {\n      return 0;\n    }\n    return (this.value() / 100) * 382;\n  })",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 23
+                },
+                {
+                    "name": "isRangeSlider",
+                    "defaultValue": "computed(() => this.minValue() !== null && this.maxValue() !== null)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 21
+                },
+                {
+                    "name": "maxHandlePosition",
+                    "defaultValue": "computed(() => {\n    const max = this.maxValue();\n    if (max === null) return 0;\n    return (max / 100) * 382;\n  })",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 36
+                },
+                {
+                    "name": "minHandlePosition",
+                    "defaultValue": "computed(() => {\n    const min = this.minValue();\n    if (min === null) return 0;\n    return (min / 100) * 382;\n  })",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 30
+                }
+            ],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "CommonModule",
+                    "type": "module"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';\nimport { CommonModule } from '@angular/common';\n\nexport type SliderColor = 'blue' | 'green';\n\n@Component({\n  selector: 'app-range-slider',\n  standalone: true,\n  imports: [CommonModule],\n  templateUrl: './range-slider.component.html',\n  styleUrl: './range-slider.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class RangeSliderComponent {\n  value = input<number>(0);\n  minValue = input<number | null>(null);\n  maxValue = input<number | null>(null);\n  color = input<SliderColor>('blue');\n  showFill = input<boolean>(true);\n\n  isRangeSlider = computed(() => this.minValue() !== null && this.maxValue() !== null);\n\n  handlePosition = computed(() => {\n    if (this.isRangeSlider()) {\n      return 0;\n    }\n    return (this.value() / 100) * 382;\n  });\n\n  minHandlePosition = computed(() => {\n    const min = this.minValue();\n    if (min === null) return 0;\n    return (min / 100) * 382;\n  });\n\n  maxHandlePosition = computed(() => {\n    const max = this.maxValue();\n    if (max === null) return 0;\n    return (max / 100) * 382;\n  });\n\n  fillWidth = computed(() => {\n    if (this.isRangeSlider()) {\n      return this.maxHandlePosition() - this.minHandlePosition();\n    }\n    return this.handlePosition() + 6;\n  });\n\n  fillLeft = computed(() => {\n    if (this.isRangeSlider()) {\n      return this.minHandlePosition() + 6;\n    }\n    return 0;\n  });\n\n  colorHex = computed(() => {\n    return this.color() === 'green' ? '#2FB344' : '#066FD1';\n  });\n}\n",
+            "styleUrl": "./range-slider.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "<div class=\"slider-container\">\n  <div class=\"track\"></div>\n\n  @if (showFill()) {\n    <div\n      class=\"fill\"\n      [style.width.px]=\"fillWidth()\"\n      [style.left.px]=\"fillLeft()\"\n      [style.background-color]=\"colorHex()\">\n    </div>\n  }\n\n  @if (isRangeSlider()) {\n    <div\n      class=\"handle\"\n      [style.left.px]=\"minHandlePosition()\"\n      [style.background-color]=\"colorHex()\">\n    </div>\n    <div\n      class=\"handle\"\n      [style.left.px]=\"maxHandlePosition()\"\n      [style.background-color]=\"colorHex()\">\n    </div>\n  } @else {\n    <div\n      class=\"handle\"\n      [style.left.px]=\"handlePosition()\"\n      [style.background-color]=\"colorHex()\">\n    </div>\n  }\n</div>\n"
+        },
+        {
+            "name": "ToggleSwitchComponent",
+            "id": "component-ToggleSwitchComponent-9b582ec47d1383b042162206890181e74b0e47504cde5700ae8ebc4deabb6f0fb43f83b1c8e1d30a1e83711b37ddc30493e8f1619fc1178a9a4551032bc5624a",
+            "file": "src/app/components/toggle-switch/toggle-switch.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-toggle-switch",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./toggle-switch.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "checked",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 13,
+                    "required": false
+                },
+                {
+                    "name": "disabled",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 15,
+                    "required": false
+                },
+                {
+                    "name": "label",
+                    "defaultValue": "''",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 14,
+                    "required": false
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "checkedChange",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 17,
+                    "required": false
+                }
+            ],
+            "propertiesClass": [
+                {
+                    "name": "trackClass",
+                    "defaultValue": "computed(() => ({\n    'toggle-track': true,\n    'toggle-track--checked': this.checked(),\n    'toggle-track--disabled': this.disabled(),\n  }))",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 19
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "toggle",
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 25,
+                    "deprecated": false,
+                    "deprecationMessage": ""
+                }
+            ],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "CommonModule",
+                    "type": "module"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, input, output, computed } from '@angular/core';\nimport { CommonModule } from '@angular/common';\n\n@Component({\n  selector: 'app-toggle-switch',\n  standalone: true,\n  imports: [CommonModule],\n  templateUrl: './toggle-switch.component.html',\n  styleUrl: './toggle-switch.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class ToggleSwitchComponent {\n  checked = input<boolean>(false);\n  label = input<string>('');\n  disabled = input<boolean>(false);\n\n  checkedChange = output<boolean>();\n\n  trackClass = computed(() => ({\n    'toggle-track': true,\n    'toggle-track--checked': this.checked(),\n    'toggle-track--disabled': this.disabled(),\n  }));\n\n  toggle() {\n    if (!this.disabled()) {\n      this.checkedChange.emit(!this.checked());\n    }\n  }\n}\n",
+            "styleUrl": "./toggle-switch.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "<label class=\"toggle-container\" (click)=\"toggle()\">\n  <span class=\"toggle-wrapper\">\n    <span [ngClass]=\"trackClass()\">\n      <span class=\"toggle-thumb\"></span>\n    </span>\n  </span>\n  @if (label()) {\n    <span class=\"toggle-label\">{{ label() }}</span>\n  }\n</label>\n"
+        }
+    ],
+    "modules": [],
+    "miscellaneous": {
+        "variables": [
+            {
+                "name": "appConfig",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "src/app/app.config.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "ApplicationConfig",
+                "defaultValue": "{\n  providers: [\n    provideBrowserGlobalErrorListeners(),\n    provideRouter(routes)\n  ]\n}"
+            },
+            {
+                "name": "routes",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "src/app/app.routes.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Routes",
+                "defaultValue": "[]"
+            }
+        ],
+        "functions": [],
+        "typealiases": [
+            {
+                "name": "AlertType",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"error\" | \"warning\" | \"success\" | \"info\"",
+                "file": "src/app/components/alert/alert.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "BadgeColor",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"default\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | \"dark\" | \"light\"",
+                "file": "src/app/components/badge/badge.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "ButtonColor",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"dark\" | \"light\"",
+                "file": "src/app/components/button/button.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "ButtonShape",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"default\" | \"square\" | \"pill\"",
+                "file": "src/app/components/button/button.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "ButtonVariant",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"solid\" | \"outline\" | \"ghost\"",
+                "file": "src/app/components/button/button.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "CardStatusColor",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+                "file": "src/app/components/card/card.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "CardStatusPosition",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"none\" | \"top\" | \"bottom\" | \"left\"",
+                "file": "src/app/components/card/card.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "CardVariant",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"default\" | \"borderless\" | \"stacked\"",
+                "file": "src/app/components/card/card.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            },
+            {
+                "name": "SliderColor",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "\"blue\" | \"green\"",
+                "file": "src/app/components/range-slider/range-slider.component.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 193
+            }
+        ],
+        "enumerations": [],
+        "groupedVariables": {
+            "src/app/app.config.ts": [
+                {
+                    "name": "appConfig",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "src/app/app.config.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "ApplicationConfig",
+                    "defaultValue": "{\n  providers: [\n    provideBrowserGlobalErrorListeners(),\n    provideRouter(routes)\n  ]\n}"
+                }
+            ],
+            "src/app/app.routes.ts": [
+                {
+                    "name": "routes",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "src/app/app.routes.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Routes",
+                    "defaultValue": "[]"
+                }
+            ]
+        },
+        "groupedFunctions": {},
+        "groupedEnumerations": {},
+        "groupedTypeAliases": {
+            "src/app/components/alert/alert.component.ts": [
+                {
+                    "name": "AlertType",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"error\" | \"warning\" | \"success\" | \"info\"",
+                    "file": "src/app/components/alert/alert.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                }
+            ],
+            "src/app/components/badge/badge.component.ts": [
+                {
+                    "name": "BadgeColor",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"default\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | \"dark\" | \"light\"",
+                    "file": "src/app/components/badge/badge.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                }
+            ],
+            "src/app/components/button/button.component.ts": [
+                {
+                    "name": "ButtonColor",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"dark\" | \"light\"",
+                    "file": "src/app/components/button/button.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                },
+                {
+                    "name": "ButtonShape",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"default\" | \"square\" | \"pill\"",
+                    "file": "src/app/components/button/button.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                },
+                {
+                    "name": "ButtonVariant",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"solid\" | \"outline\" | \"ghost\"",
+                    "file": "src/app/components/button/button.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                }
+            ],
+            "src/app/components/card/card.component.ts": [
+                {
+                    "name": "CardStatusColor",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+                    "file": "src/app/components/card/card.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                },
+                {
+                    "name": "CardStatusPosition",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"none\" | \"top\" | \"bottom\" | \"left\"",
+                    "file": "src/app/components/card/card.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                },
+                {
+                    "name": "CardVariant",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"default\" | \"borderless\" | \"stacked\"",
+                    "file": "src/app/components/card/card.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                }
+            ],
+            "src/app/components/range-slider/range-slider.component.ts": [
+                {
+                    "name": "SliderColor",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "\"blue\" | \"green\"",
+                    "file": "src/app/components/range-slider/range-slider.component.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 193
+                }
+            ]
+        }
+    },
+    "routes": {
+        "name": "<root>",
+        "kind": "module",
+        "children": []
+    },
+    "coverage": {
+        "count": 0,
+        "status": "low",
+        "files": [
+            {
+                "filePath": "src/app/app.config.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "appConfig",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/app.routes.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "routes",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/app.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "App",
+                "coveragePercent": 0,
+                "coverageCount": "0/8",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/app.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "ColorItem",
+                "coveragePercent": 0,
+                "coverageCount": "0/4",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/app.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "TypographyItem",
+                "coveragePercent": 0,
+                "coverageCount": "0/7",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/alert/alert.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "AlertComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/3",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/alert/alert.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "AlertType",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/badge/badge.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "BadgeComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/4",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/badge/badge.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "BadgeColor",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/button/button.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "ButtonComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/5",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/button/button.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "ButtonColor",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/button/button.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "ButtonShape",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/button/button.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "ButtonVariant",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/card/card-body.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "CardBodyComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/2",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/card/card-footer.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "CardFooterComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/3",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/card/card-header.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "CardHeaderComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/5",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/card/card.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "CardComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/7",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/card/card.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "CardStatusColor",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/card/card.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "CardStatusPosition",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/card/card.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "CardVariant",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/checkbox/checkbox.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "CheckboxComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/8",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/input-group/input-group.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "InputGroupComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/4",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/range-input-showcase/range-input-showcase.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "RangeInputShowcaseComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/range-slider/range-slider.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "RangeSliderComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/13",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/range-slider/range-slider.component.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "SliderColor",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "src/app/components/toggle-switch/toggle-switch.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "ToggleSwitchComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/7",
+                "status": "low"
+            },
+            {
+                "filePath": "src/stories/user.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "User",
+                "coveragePercent": 0,
+                "coverageCount": "0/2",
+                "status": "low"
+            }
+        ]
+    }
+}

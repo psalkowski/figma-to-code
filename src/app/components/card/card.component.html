@@ -1,0 +1,14 @@
+@if (statusPosition() === 'top') {
+  <div class="card__status card__status--top" [ngClass]="'card__status--' + statusColor()"></div>
+}
+@if (statusPosition() === 'left') {
+  <div class="card__status card__status--left" [ngClass]="'card__status--' + statusColor()"></div>
+}
+
+<ng-content select="[cardHeader]"></ng-content>
+<ng-content></ng-content>
+<ng-content select="[cardFooter]"></ng-content>
+
+@if (statusPosition() === 'bottom') {
+  <div class="card__status card__status--bottom" [ngClass]="'card__status--' + statusColor()"></div>
+}

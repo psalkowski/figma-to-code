@@ -1,0 +1,71 @@
+.input-group {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-shadow: 0px 1px 1px 0px rgba(31, 55, 41, 0.06);
+}
+
+.addon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 9px 16px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.addon-prepend {
+  border-radius: 4px 0 0 4px;
+}
+
+.addon-append {
+  border-radius: 0 4px 4px 0;
+}
+
+.addon-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 28px;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.input-field {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 9px 16px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 28px;
+  color: #374151;
+  outline: none;
+
+  &::placeholder {
+    color: #6b7280;
+  }
+
+  &.has-prepend:not(.has-append) {
+    border-radius: 0 4px 4px 0;
+  }
+
+  &.has-append:not(.has-prepend) {
+    border-radius: 4px 0 0 4px;
+  }
+
+  &.has-both {
+    border-radius: 0;
+  }
+
+  &:not(.has-prepend):not(.has-append) {
+    border-radius: 4px;
+  }
+}

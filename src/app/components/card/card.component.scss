@@ -1,0 +1,86 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--color-gray-200, #e5e7eb);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+
+  &.card--borderless {
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  &.card--stacked {
+    box-shadow:
+      0 4px 0 -1px #ffffff,
+      0 4px 0 0 var(--color-gray-200, #e5e7eb);
+  }
+
+  &.card--hover {
+    cursor: pointer;
+    transition: box-shadow 0.15s ease-in-out, border-color 0.15s ease-in-out;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-color: var(--color-gray-300, #d1d5db);
+    }
+  }
+
+  &.card--active {
+    border-color: var(--color-blue, #066fd1);
+  }
+
+  &.card--inactive {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+.card__status {
+  position: absolute;
+  background: var(--color-blue, #066fd1);
+  flex-shrink: 0;
+
+  &--top {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+  }
+
+  &--bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+  }
+
+  &--left {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+  }
+
+  &--primary {
+    background: var(--color-blue, #066fd1);
+  }
+
+  &--success {
+    background: var(--color-green, #2fb344);
+  }
+
+  &--warning {
+    background: var(--color-yellow, #f59f00);
+  }
+
+  &--danger {
+    background: var(--color-red, #d63939);
+  }
+
+  &--info {
+    background: var(--color-azure, #4299e1);
+  }
+}
